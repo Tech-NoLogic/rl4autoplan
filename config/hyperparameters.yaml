@@ -1,0 +1,40 @@
+# Training hyperparameters
+
+# Algorithm
+algorithm:
+  name: QMix                    # Multi-agent value decomposition with monotonic mixing network
+  double_dqn: true              # Double DQN: select via online net, evaluate via target net
+  dueling: true                 # Dueling DQN: Q = V(s) + A(s,a) - mean(A)
+  recurrent: true               # LSTM layer for sequential state encoding
+
+# State & action
+state_dim: 2850                 # 19 OARs × 150 DVH dose bins
+n_agents: 45                    # One agent per optimization parameter
+n_actions: 3                    # Decrease (-1), keep (0), increase (+1)
+
+# Network architecture
+agent_hidden_dims: [1024, 512, 256, 128]  # MLP hidden layers before LSTM
+qmix_hidden_dim: 32             # QMix mixing network hidden dimension
+hyper_hidden_dim: 64            # Hypernetwork hidden dimension
+hyper_layers_num: 2             # Hypernetwork hidden layers
+
+# Optimization
+lr: 5.0e-4                      # Adam learning rate
+gamma: 0.9                      # Discount factor
+batch_size: 24                  # Episode trajectories per training step
+buffer_size: 100000             # Replay buffer capacity (FIFO)
+target_update: 2                # Target network hard-update frequency (episodes)
+update_every: 20                # Gradient updates per episode
+gradient_clip: 10.0             # Max L2 norm for gradient clipping
+
+# Exploration
+epsilon: 0.9                    # Initial ε for ε-greedy
+epsilon_decay: 0.9              # Multiplicative decay factor
+epsilon_decay_episode: 5        # Decay ε every N episodes
+min_epsilon: 0.2                # Lower bound of ε
+random_episodes: 3              # Initial random-action episodes to fill buffer
+random_steps: 30                # Initial random-action environment steps
+
+# Data collection
+n_workers: 10                   # Parallel environments (multiprocessing)
+episode_len: 10                 # Max steps per episode

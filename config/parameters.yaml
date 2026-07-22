@@ -1,0 +1,111 @@
+# 45 treatment-planning parameters with search space boundaries
+# Rx: prescription dose
+tuning_resolution:
+  b: 5              # 11 discrete levels: {-5, -4, ..., 4, 5}
+  actions: [-1, 0, 1]  # decrease, keep, increase
+
+parameters:
+  CTV:
+    MaxDose:
+      value:  {lb: Rx,     ub: Rx + 7}
+      weight: {lb: 0,      ub: 100}
+    MinDose:
+      value:  {lb: Rx - 8, ub: Rx}
+      weight: {lb: 0,      ub: 100}
+    Uniform:
+      value:  {lb: Rx - 8, ub: Rx}
+      weight: {lb: 0,      ub: 100}
+    DVHmin:
+      D:      {lb: Rx - 1, ub: Rx + 1}
+      V:      {lb: 0.95,   ub: 0.98}
+      weight: {lb: 100,    ub: 500}
+
+  BrainStem:
+    MaxDose:
+      value:  {lb: 0,   ub: 45}
+      weight: {lb: 0,   ub: 20}
+
+  SpinalCord:
+    MaxDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 20}
+
+  OpticChiasm:
+    MaxDose:
+      value:  {lb: 0,   ub: 40}
+      weight: {lb: 0,   ub: 20}
+
+  Opt-R:
+    MaxDose:
+      value:  {lb: 0,   ub: 40}
+      weight: {lb: 0,   ub: 20}
+
+  Opt-L:
+    MaxDose:
+      value:  {lb: 0,   ub: 40}
+      weight: {lb: 0,   ub: 20}
+
+  TemporalLobe_R:
+    MaxDose:
+      value:  {lb: 0,   ub: 60}
+      weight: {lb: 0,   ub: 20}
+
+  TemporalLobe_L:
+    MaxDose:
+      value:  {lb: 0,   ub: 60}
+      weight: {lb: 0,   ub: 20}
+
+  Mandible:
+    MeanDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 10}
+
+  TMJ_R:
+    MeanDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 10}
+
+  TMJ_L:
+    MeanDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 10}
+
+  Parotid_R:
+    MeanDose:
+      value:  {lb: 0,   ub: 21}
+      weight: {lb: 0,   ub: 10}
+
+  Parotid_L:
+    MeanDose:
+      value:  {lb: 0,   ub: 21}
+      weight: {lb: 0,   ub: 10}
+
+  Lens_R:
+    MaxDose:
+      value:  {lb: 0,   ub: 6}
+      weight: {lb: 0,   ub: 10}
+
+  Lens_L:
+    MaxDose:
+      value:  {lb: 0,   ub: 6}
+      weight: {lb: 0,   ub: 10}
+
+  Eye_R:
+    MeanDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 5}
+
+  Eye_L:
+    MeanDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 5}
+
+  InnerEar_R:
+    MeanDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 5}
+
+  InnerEar_L:
+    MeanDose:
+      value:  {lb: 0,   ub: 30}
+      weight: {lb: 0,   ub: 5}
