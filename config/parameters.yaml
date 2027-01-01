@@ -56,7 +56,7 @@ parameters:
       weight: {lb: 0,   ub: 20}
 
   Mandible:
-    MeanDose:
+    MaxDose:
       value:  {lb: 0,   ub: 30}
       weight: {lb: 0,   ub: 10}
 
